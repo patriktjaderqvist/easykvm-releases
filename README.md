@@ -1,81 +1,58 @@
 # EasyKVM releases
 
-Binaries and the auto-update feed for **[EasyKVM](https://easykvm.app)**, a software
-KVM switch for macOS and Windows.
+[EasyKVM](https://easykvm.app) lets two computers share a monitor, keyboard, mouse,
+audio and clipboard. Press `Ctrl+Alt+Q` on Windows or `Control+Option+Q` on Mac
+to switch. Press it again to return.
 
-**[Download the free trial](https://easykvm.app/download.html)** ·
-[How it works](https://easykvm.app/) ·
+**[Download the latest stable release](https://github.com/patriktjaderqvist/easykvm-releases/releases/latest)** ·
+[Installation guide](https://easykvm.app/download.html) ·
 [Troubleshooting](https://easykvm.app/troubleshooting.html)
 
-This repository holds the compiled builds and the Sparkle appcast. The source is
-private. If you are looking for the product, start at
-[easykvm.app](https://easykvm.app).
+| Platform | Download | Installation |
+| --- | --- | --- |
+| macOS 13 or later, Apple silicon | [EasyKVM-mac.zip](https://github.com/patriktjaderqvist/easykvm-releases/releases/latest/download/EasyKVM-mac.zip) | Unzip the signed and notarized app and move it to Applications. |
+| Windows 10 or 11, x64 | [EasyKVM-windows.zip](https://github.com/patriktjaderqvist/easykvm-releases/releases/latest/download/EasyKVM-windows.zip) | Extract the ZIP and open EasyKVM.exe. Windows may show a SmartScreen warning. |
 
-## What EasyKVM does
+This repository contains official builds and update feeds. The source code is private.
+Both apps update in place. You can opt into beta releases in Settings.
 
-Two computers share one monitor, keyboard, mouse, and audio over the local network.
-Press `Ctrl+Alt+Q` (`⌃⌥Q` on a Mac) and the monitor switches its input over DDC/CI
-while the keyboard, mouse, and audio hand off to the other machine at the same time.
+## Pair your computers
 
-It is not a remote desktop tool. Nothing is streamed or compressed, because each
-computer stays plugged into the monitor and keeps driving it natively, so you keep
-full resolution, refresh rate, and HDR.
+1. Install EasyKVM on both computers and connect them to the same local network.
+   You can pair a Mac and a PC, two PCs or two Macs. Either computer can host.
+2. Select **Create** on the host. For a new trial, verify your email with the
+   **eight-digit code** we send you. If you already have a license, enter it instead.
+3. Select **Join** on the other computer. Enter the separate **six-digit pairing code**
+   shown on the host within five minutes.
+4. Choose which devices to switch on the host. On macOS, allow Accessibility for
+   keyboard and mouse control. Forwarding Mac audio also requires Screen Recording permission.
 
-- macOS 13+ and Windows 10/11, one licence covers both for a single user
-- Monitor input switching over DDC/CI, on one monitor or several
-- Keyboard, mouse, bidirectional audio, and a shared clipboard
-- LAN only. Nothing but the licence check ever reaches the internet
-- No analytics and no telemetry
-- $29.99 one time, with a 3-day trial that does not ask for a card
+The **7-day free trial** starts when you verify your email on the host. No card is required.
+A [license](https://easykvm.app/buy.html) costs **$29.99 once** and covers both platforms
+for one user. Only the host needs a license. The other computer can join without an account.
+We offer a [14-day refund](https://easykvm.app/terms.html).
 
-Automatic monitor switching is driven by a Windows machine in the pair, so Mac plus
-PC and PC plus PC swap the monitor on their own. Two Macs share keyboard, mouse,
-audio, and clipboard, and you switch the monitor input yourself.
+## Switch a shared monitor
 
-## Installing
+Connect each computer directly to a different input on the monitor. Each computer
+sends its own video signal to the display. Keyboard, mouse, audio and clipboard
+data travel over your local network. See our [privacy policy](https://easykvm.app/privacy.html)
+for details on trial verification, licensing and optional feedback.
 
-Grab the latest build from [Releases](../../releases/latest).
+- **Direct switching** uses DDC/CI. Enable it in the monitor menu. If the monitor
+  does not respond, try a direct cable connection without a dock or adapter.
+- **Automatic input switching** works with monitors that scan for a live signal.
+  Enable **Auto Input** on the monitor and **Monitor** in EasyKVM. In **Settings → General**,
+  turn on **Use automatic input switching** on the Windows PC that controls the monitor,
+  or on the host for two Macs. EasyKVM wakes the destination displays and puts all
+  displays on the other computer to sleep. Both computers stay awake, but the screen may lock.
+- **Peripherals only** works with separate screens or a monitor you switch manually.
+  Turn off **Monitor** on the host and leave **Mirror peripherals** on.
 
-EasyKVM is in beta and the builds are not code-signed yet, so the first launch needs
-one extra click:
+Test switching in both directions during the trial. For help with input codes and
+switching back, see the [monitor guide](https://easykvm.app/switch-monitor-input-with-keyboard-shortcut.html).
 
-- **macOS**: right-click the app and choose Open rather than double-clicking it.
-- **Windows**: SmartScreen shows "Windows protected your PC". Choose More info, then
-  Run anyway.
-
-After that both platforms update themselves in place. There is an opt-in beta channel
-in the app's settings if you want builds before they reach stable.
-
-## Does my monitor work?
-
-Input switching uses DDC/CI, which most monitors made after roughly 2015 support. Two
-things trip people up more often than anything else:
-
-1. **DDC/CI is usually off by default.** Turn it on in the monitor's own on-screen
-   menu. On some panels it switches itself back off after the monitor loses power.
-2. **Most panels only accept DDC/CI from the input currently on screen.** Switching
-   away works because the machine sending the command is the one being displayed.
-   Switching back is the hard direction, and EasyKVM handles it by asking the computer
-   that is on screen to do the switch.
-
-Some MSI monitors built on MStar scalers advertise the standard input codes and then
-use a private numbering internally, so standard commands are acknowledged and quietly
-ignored. EasyKVM detects that and translates automatically.
-
-If your monitor will not cooperate, keyboard, mouse, audio, and clipboard still move
-on the hotkey and you switch the screen with the monitor's own button. There is a
-3-day trial and a 14-day refund, so you can find out before paying.
-
-More detail: [Troubleshooting](https://easykvm.app/troubleshooting.html) ·
-[How DDC/CI input switching works](https://easykvm.app/switch-monitor-input-with-keyboard-shortcut.html)
-
-## Compared to other tools
-
-Synergy, Barrier, Input Leap, Deskflow, ShareMouse, Logitech Flow, and Mouse Without
-Borders share a keyboard and mouse between computers that each keep their own screen,
-and you cross between them by moving the pointer to the screen edge. EasyKVM is built
-for one shared monitor and switches the monitor's physical input as part of the same
-hotkey.
+## Compare EasyKVM
 
 [Synergy](https://easykvm.app/synergy-alternative.html) ·
 [Barrier / Input Leap](https://easykvm.app/barrier-alternative.html) ·
@@ -89,7 +66,7 @@ hotkey.
 
 ## Support
 
-[Contact form](https://easykvm.app/contact.html) or support@avendavi.com.
+[Contact form](https://easykvm.app/contact.html) or [support@easykvm.app](mailto:support@easykvm.app).
 Issues are not tracked here, since this repository only carries the builds.
 
 An [Avendavi](https://avendavi.com) product, made in Sweden.
