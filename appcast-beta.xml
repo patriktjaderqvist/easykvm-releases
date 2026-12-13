@@ -33,7 +33,20 @@
     
     
     
+    
     <item>
+      <title>Version 1.9.66</title>
+      <pubDate>Sun, 13 Dec 2026 11:14:33 +0000</pubDate>
+      <sparkle:version>1.9.66</sparkle:version>
+      <sparkle:shortVersionString>1.9.66</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <enclosure
+        url="https://github.com/patriktjaderqvist/easykvm-releases/releases/download/v1.9.66/EasyKVM-1.9.66.zip"
+        sparkle:edSignature="E1baAbFUM4FWpwIJ38aOWmf/itxC7V2coMunEPUKzC7pnEaqK+zlPFQavcX4XyD8kjFFKtqV88UKEZzGnSGDAQ=="
+        length="2062480"
+        type="application/octet-stream"/>
+    </item>
+<item>
       <title>Version 1.9.65</title>
       <pubDate>Sun, 13 Dec 2026 10:48:34 +0000</pubDate>
       <sparkle:version>1.9.65</sparkle:version>
